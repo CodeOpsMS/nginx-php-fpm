@@ -1,7 +1,8 @@
 # Run a PHP application on Kubernetes
 
-This example serves a small PHP application from a read-only ConfigMap using the pinned
-0.5.0 release digest. It runs as UID/GID 82, drops all capabilities, keeps the container
+This example serves a small PHP application from a read-only ConfigMap using the immutable
+0.6.0 release tag. Pin its manifest digest from the release's `digests.txt` for deployment.
+It runs as UID/GID 82, drops all capabilities, keeps the container
 root filesystem read-only, and provides separate temporary and application-data volumes.
 `fsGroup: 82` assigns the demo's temporary volumes to the runtime group. All volumes in
 this manifest belong to the example; it does not mount an existing PVC.
@@ -87,9 +88,8 @@ an absolute font path is also suitable. Validate the returned image or JSON, inc
 captchas, rather than checking only the HTTP status.
 
 The default front controller routes unknown URLs to `index.php`. To preserve a legacy
-file-based application's HTTP 404 behavior, builds after 0.5.0 support
-`NGINX_FRONT_CONTROLLER=0`. The pinned example image does not have that setting: first
-select and test a newer image digest. Keep the default `1` for applications relying on
+file-based application's HTTP 404 behavior, release 0.6.0 supports
+`NGINX_FRONT_CONTROLLER=0`. Keep the default `1` for applications relying on
 front-controller routes such as `/hello`.
 
 See the [migration guide](../../docs/migrating-from-richarvey.md) for environment

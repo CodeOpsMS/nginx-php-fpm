@@ -8,9 +8,8 @@ changes. Review the differences before changing a production deployment.
 The legacy settings below refer to the
 [richarvey configuration reference](https://github.com/richarvey/nginx-php-fpm/blob/15f577b1877c27b5830cb9c23ddff00fa2289ba3/docs/config_flags.md).
 The examples target CodeOpsMS release
-[0.5.0](https://github.com/CodeOpsMS/nginx-php-fpm/releases/tag/0.5.0).
-`NGINX_FRONT_CONTROLLER`, described below, is available in builds after 0.5.0;
-use a tested image digest from `main` until a release includes it.
+[0.6.0](https://github.com/CodeOpsMS/nginx-php-fpm/releases/tag/0.6.0), including the
+optional `NGINX_FRONT_CONTROLLER` setting described below.
 
 ## Map the runtime settings
 
@@ -23,7 +22,7 @@ use a tested image digest from `main` until a release includes it.
 | `PHP_UPLOAD_MAX_FILESIZE`, `PHP_POST_MAX_SIZE` | Same names; review defaults and validation in the runtime reference |
 | `ERRORS=1` | `PHP_DISPLAY_ERRORS=1`; leave `0` in production |
 | `OPcache` | `PHP_OPCACHE_ENABLE=1` enables OPcache; `0` disables it |
-| `PHP_CATCHALL` | Requests that are not existing files/directories use `index.php` by default; in builds after 0.5.0, set `NGINX_FRONT_CONTROLLER=0` for HTTP 404 instead |
+| `PHP_CATCHALL` | Requests that are not existing files/directories use `index.php` by default; set `NGINX_FRONT_CONTROLLER=0` for HTTP 404 instead |
 | `HIDE_NGINX_HEADERS` | nginx/PHP version headers are disabled by default |
 | `PHP_ERRORS_STDERR` | Error logs go to stderr; nginx access logs go to stdout |
 | `PUID`, `PGID` | Docker `--user UID:GID`, Compose `user: "UID:GID"`, or Kubernetes `runAsUser`/`runAsGroup`; default is `82:82` |
@@ -41,7 +40,7 @@ disabling OPcache. The new flag has direct enable/disable semantics.
 
 ## Review PHP compatibility and extensions
 
-Release 0.5.0 uses PHP 8.5.12. Upgrading a PHP 8.2 application also requires checking its
+Release 0.6.0 uses PHP 8.5.13. Upgrading a PHP 8.2 application also requires checking its
 framework, Composer requirements, and PHP migration notes. Run the application's own tests
 and `composer check-platform-reqs` against a matching PHP environment before deployment.
 
@@ -86,7 +85,7 @@ Convert it to:
 ```yaml
 services:
   web:
-    image: ghcr.io/codeopsms/nginx-php-fpm:0.5.0
+    image: ghcr.io/codeopsms/nginx-php-fpm:0.6.0
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid,nodev,mode=1777
@@ -151,7 +150,7 @@ add `fsGroup` or recursively change a shared PVC merely to obtain read access.
 
 The default front controller sends unknown URLs to `/index.php`. If an older
 file-based application returns HTTP 404 for those URLs, enable its matching behavior
-with `NGINX_FRONT_CONTROLLER=0` in a build after 0.5.0. Existing PHP scripts, static
+with `NGINX_FRONT_CONTROLLER=0` (since release 0.6.0). Existing PHP scripts, static
 files, directories, and `/healthz` remain available. Applications using routes such as
 `/login` or `/account/123` through `index.php` should keep the default `1`.
 

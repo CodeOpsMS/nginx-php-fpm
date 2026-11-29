@@ -1,6 +1,6 @@
 services:
   web:
-    image: ${IMAGE:-ghcr.io/codeopsms/nginx-php-fpm:0.5.0}
+    image: ${IMAGE:-ghcr.io/codeopsms/nginx-php-fpm:0.6.0}
     read_only: true
     tmpfs:
       - /tmp:rw,noexec,nosuid,nodev,mode=1777

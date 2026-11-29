@@ -2,23 +2,23 @@
 
 ## Supported stable release
 
-The stable release is [0.5.0](https://github.com/CodeOpsMS/nginx-php-fpm/releases/tag/0.5.0),
-published on 2026-10-23. It contains PHP 8.5.12, nginx 1.30.6, and Alpine 3.24.3.
+The stable release is [0.6.0](https://github.com/CodeOpsMS/nginx-php-fpm/releases/tag/0.6.0),
+published on 2026-11-29. It contains PHP 8.5.13, nginx 1.30.8, and Alpine 3.24.
 The [security policy](../SECURITY.md) defines the supported release line.
 
 | Channel | How it changes | Intended use |
 | --- | --- | --- |
-| Full version, for example `0.5.0` | Immutable; never rebuilt or overwritten | Pin a tested stable release |
+| Full version, for example `0.6.0` | Immutable; never rebuilt or overwritten | Pin a tested stable release |
 | Release manifest digest | Immutable content address | Reproducible deployment |
-| `0.5`, `0`, `latest` | Advance when a new matching stable release is published | Discover a new release; validate it before deployment |
+| `0.6`, `0`, `latest` | Advance when a new matching stable release is published | Discover a new release; validate it before deployment |
 | `main` | Successful main CI and daily tested rebuilds | Evaluate upcoming changes and Alpine package updates |
 
 ## Maintenance cadence
 
-The dependency review on 2026-11-29 updates the rolling `main` build as follows.
+The dependency review on 2026-11-29 is included in release 0.6.0 as follows.
 It does not replace the immutable 0.5.0 release or update a running deployment.
 
-| Component | Reviewed `main` version |
+| Component | Reviewed release version |
 | --- | --- |
 | PHP FPM / nginx | 8.5.13 / 1.30.8 |
 | Alpine packages | Current stable 3.24 repositories, checked for x86_64 and aarch64 |

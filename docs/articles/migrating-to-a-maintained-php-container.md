@@ -1,6 +1,6 @@
 # Migrating from richarvey/nginx-php-fpm to a maintained rootless PHP container
 
-Published 2026-10-23 by CodeOpsMS, maintainer of
+Updated 2026-11-29 by CodeOpsMS, maintainer of
 [CodeOpsMS/nginx-php-fpm](https://github.com/CodeOpsMS/nginx-php-fpm).
 
 An nginx/PHP-FPM container often stays in a Compose file for years. Moving to a current
@@ -10,8 +10,8 @@ application to explain that move. It is a reproducible reference example, not a 
 about a third-party production deployment.
 
 CodeOpsMS/nginx-php-fpm is an independent implementation. Release
-[0.5.0](https://github.com/CodeOpsMS/nginx-php-fpm/releases/tag/0.5.0) combines PHP 8.5.12,
-nginx 1.30.6, and Alpine 3.24.3 for amd64 and arm64. The runtime runs as an unprivileged
+[0.6.0](https://github.com/CodeOpsMS/nginx-php-fpm/releases/tag/0.6.0) combines PHP 8.5.13,
+nginx 1.30.8, and Alpine 3.24 for amd64 and arm64. The runtime runs as an unprivileged
 user, supports a read-only root filesystem, and includes release SBOMs and provenance.
 Applications migrating from richarvey/nginx-php-fpm need to adapt their configuration.
 
@@ -103,7 +103,7 @@ the release provenance:
 
 ```console
 gh attestation verify \
-  oci://ghcr.io/codeopsms/nginx-php-fpm:0.5.0 \
+  oci://ghcr.io/codeopsms/nginx-php-fpm:0.6.0 \
   --repo CodeOpsMS/nginx-php-fpm
 ```
 

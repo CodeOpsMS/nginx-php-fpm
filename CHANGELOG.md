@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-29
+
 ### Added
 
 - Optional `NGINX_FRONT_CONTROLLER=0` routing for applications that require HTTP 404
@@ -28,7 +30,7 @@ All notable changes to this project are documented in this file. The format foll
   zizmor-action to 0.9.2 with zizmor 1.33.1, and Trivy to 0.76.2. All Actions retain
   verified full-commit pins; Redis, Kcov, and the pinned shell linters remain current.
 - Improve README navigation, positioning, release evidence, and community entry points.
-- Correct the supported security release line to 0.5.x and document immutable
+- Align the supported security release line with 0.6.x and document immutable
   security patch releases and the daily main preview policy.
 - Check that the security policy supports the current release line during source validation.
 
@@ -96,6 +98,7 @@ All notable changes to this project are documented in this file. The format foll
 - Preserve `PATH_INFO` for existing PHP scripts while retaining HTTP 404 for missing scripts.
 - Validate PHP-FPM configuration without exposing configured environment values in logs.
 
-[Unreleased]: https://github.com/CodeOpsMS/nginx-php-fpm/compare/0.5.0...HEAD
+[Unreleased]: https://github.com/CodeOpsMS/nginx-php-fpm/compare/0.6.0...HEAD
+[0.6.0]: https://github.com/CodeOpsMS/nginx-php-fpm/releases/tag/0.6.0
 [0.5.0]: https://github.com/CodeOpsMS/nginx-php-fpm/releases/tag/0.5.0
 [0.4.0]: https://github.com/CodeOpsMS/nginx-php-fpm/releases/tag/0.4.0

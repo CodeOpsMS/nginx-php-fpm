@@ -134,7 +134,7 @@ RUN set -eux; \
 
 FROM scratch AS final
 
-ARG VERSION=0.5.0
+ARG VERSION=0.6.0
 ARG VCS_REF=unknown
 ARG BUILD_DATE=unknown
 
