@@ -15,6 +15,24 @@ The [security policy](../SECURITY.md) defines the supported release line.
 
 ## Maintenance cadence
 
+The dependency review on 2026-11-29 updates the rolling `main` build as follows.
+It does not replace the immutable 0.5.0 release or update a running deployment.
+
+| Component | Reviewed `main` version |
+| --- | --- |
+| PHP FPM / nginx | 8.5.13 / 1.30.8 |
+| Alpine packages | Current stable 3.24 repositories, checked for x86_64 and aarch64 |
+| Build-only PHP PIE / Dockerfile frontend | 1.6.1 / 1.29.0, pinned by manifest digest |
+| Redis extension / Kcov | 6.3.0 / 43, unchanged after upstream verification |
+| Trivy / zizmor | 0.76.2 / 1.33.1 |
+| Dependency review / Docker login / SBOM action | 5.0.1 / 4.8.0 / 0.24.4, pinned by commit |
+
+The remaining GitHub Actions, ShellCheck's runner package, and pinned shfmt,
+Hadolint, and actionlint versions were also reviewed. Runtime libraries such as
+OpenSSL, musl, ICU, FreeType, image/XML/ZIP libraries, libpq, and timezone data are
+refreshed by `apk upgrade` and recorded in each platform's SPDX SBOM. PHP 8.6 and
+nginx mainline remain outside this compatibility-preserving update.
+
 - Dependabot checks Docker, build-only extension, and GitHub Actions dependencies daily.
 - CI rebuilds and verifies `main` daily, using the current packages in the pinned Alpine
   stable branch. A failing build, integration test, or security scan blocks publication.

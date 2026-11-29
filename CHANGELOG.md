@@ -20,6 +20,13 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Changed
 
+- Update the official PHP base to 8.5.13 on Alpine 3.24 and refresh the digest-pinned
+  build-only PIE image to 1.6.1 and Dockerfile frontend to 1.29.0.
+- Consume nginx 1.30.8 and the current Alpine 3.24 runtime security packages while
+  preserving the PHP 8.5, nginx 1.30, and Alpine 3.24 compatibility lines.
+- Update dependency-review to 5.0.1, Docker login to 4.8.0, SBOM generation to 0.24.4,
+  zizmor-action to 0.9.2 with zizmor 1.33.1, and Trivy to 0.76.2. All Actions retain
+  verified full-commit pins; Redis, Kcov, and the pinned shell linters remain current.
 - Improve README navigation, positioning, release evidence, and community entry points.
 - Correct the supported security release line to 0.5.x and document immutable
   security patch releases and the daily main preview policy.
@@ -32,6 +39,7 @@ All notable changes to this project are documented in this file. The format foll
 - Keep the optional PHP-FPM include glob valid when no application fragments are mounted.
 - Preserve the configured HIGH/CRITICAL security threshold when Trivy writes SARIF;
   the action otherwise resets the severity filter and fails on lower-severity findings.
+- Apply the same SARIF severity handling to release candidate scans as to regular CI.
 
 ## [0.5.0] - 2026-10-23
 

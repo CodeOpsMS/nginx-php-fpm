@@ -26,7 +26,7 @@ updates and the distinction between stable releases and the rolling `main` previ
 
 ## What is included
 
-- PHP 8.5.12 FPM on Alpine 3.24
+- PHP 8.5 FPM on Alpine 3.24 (8.5.12 in release 0.5.0; 8.5.13 on `main`)
 - nginx from Alpine's stable 1.30.x line (1.30.6 at release 0.5.0)
 - Tini as PID 1 and a small supervisor for nginx and PHP-FPM
 - PHP extensions: OPcache, bcmath, exif, GD (FreeType, JPEG, and WebP), intl, mbstring,
@@ -34,6 +34,10 @@ updates and the distinction between stable releases and the rolling `main` previ
 - A PHP-backed `/healthz` endpoint that verifies both nginx and PHP-FPM
 - A fixed, unprivileged `www-data` user and group with UID/GID 82
 - SBOMs, build provenance, and GitHub artifact attestations for published images
+
+The rolling `main` image now consumes nginx 1.30.8 and the current Alpine 3.24 packages.
+Published release tags and the example defaults remain immutable; use a tested `main`
+digest to evaluate the dependency refresh before the next stable release.
 
 The runtime intentionally excludes Composer, Git, Certbot, Xdebug, MongoDB, compilers, build
 headers, arbitrary startup hooks, and source synchronization. Terminate TLS and ACME at a
