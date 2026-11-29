@@ -1,8 +1,8 @@
-# syntax=docker/dockerfile:1.28.0@sha256:bb22d9815c728170f72750f4e5b0d672e06176142e1d602c7e66c050100b7e5b
+# syntax=docker/dockerfile:1.29.0@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 # Literal references keep both images visible to Dependabot.
-FROM ghcr.io/php/pie:bin@sha256:9d3e6d9dafa5ae8cf034489260e206a5aa1b488b29c0ddaea9149826d9e32f52 AS pie
-FROM php:8.5.12-fpm-alpine3.24@sha256:f09d9172dd28b8696aef729ca2c2081a132c1f8d581218c99497d552c82a92df AS php-base
+FROM ghcr.io/php/pie:bin@sha256:2ca18ec63249ff2d8b9936afeea88ab2e9225041980c16b7ad99ce0fccb014a6 AS pie
+FROM php:8.5.13-fpm-alpine3.24@sha256:51414d5291758fe27f58a64c7e8a078465d32cc7dcef7bda803f5b36019802e0 AS php-base
 
 FROM php-base AS extension-builder
 
@@ -46,6 +46,7 @@ RUN set -eux; \
 # hadolint ignore=SC2016
 RUN --mount=type=bind,from=pie,source=/pie,target=/usr/local/bin/pie \
     set -eux; \
+    pie --version; \
     redis_version="$(php -r '$config = json_decode(file_get_contents("/tmp/extensions/composer.json"), true, flags: JSON_THROW_ON_ERROR); echo $config["require"]["phpredis/phpredis"];')"; \
     pie install \
         --no-interaction \
