@@ -42,7 +42,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: ghcr.io/codeopsms/nginx-php-fpm:0.5.0@sha256:51ed3a90780c217cb39d747e8e7b406c2563c1352866212a7953439a5c769f65
+          image: ghcr.io/codeopsms/nginx-php-fpm:0.6.0
           ports:
             - name: http
               containerPort: 8080

@@ -1,7 +1,7 @@
 # Run a PHP application with Docker Compose
 
 This self-contained example serves the checked-in `public/` directory through nginx and
-PHP-FPM. It uses the stable 0.5.0 image, runs as UID/GID 82, keeps the root filesystem and
+PHP-FPM. It uses the stable 0.6.0 image, runs as UID/GID 82, keeps the root filesystem and
 application mount read-only, and gives the services a writable `/tmp`.
 
 Requirements: Docker Engine or Docker Desktop with Docker Compose v2 supporting `--wait`.
@@ -42,10 +42,12 @@ them. `DOCUMENT_ROOT` is the container path, not the host path. Mount applicatio
 writable directories separately and grant only the runtime UID/GID the required access.
 
 For reproducible deployments, set `IMAGE` to the manifest digest in the
-[release](https://github.com/CodeOpsMS/nginx-php-fpm/releases/tag/0.5.0):
+[release](https://github.com/CodeOpsMS/nginx-php-fpm/releases/tag/0.6.0). Resolve that
+immutable version to its manifest digest before starting Compose:
 
 ```console
-IMAGE=ghcr.io/codeopsms/nginx-php-fpm@sha256:51ed3a90780c217cb39d747e8e7b406c2563c1352866212a7953439a5c769f65 docker compose --file examples/compose/compose.yaml up --detach --wait
+release_digest=$(docker buildx imagetools inspect ghcr.io/codeopsms/nginx-php-fpm:0.6.0 --format '{{.Manifest.Digest}}')
+IMAGE="ghcr.io/codeopsms/nginx-php-fpm@$release_digest" docker compose --file examples/compose/compose.yaml up --detach --wait
 ```
 
 See the [migration guide](../../docs/migrating-from-richarvey.md) for legacy environment

@@ -6,7 +6,7 @@ on:
       version:
         description: SemVer tag without a v prefix
         required: true
-        default: 0.5.0
+        default: 0.6.0
         type: string
       candidate_run_id:
         description: Successful Release preparation run whose exact digests were application-tested
@@ -86,8 +86,8 @@ jobs:
               <<<"${release_json}"
             release_state=draft
           fi
-          if [[ "${REQUESTED_VERSION}" == "0.5.0" ]]; then
-            grep -Eq '^FROM php:8\.5\.12-fpm-alpine3\.24@sha256:[0-9a-f]{64}([[:space:]]|$)' Dockerfile
+          if [[ "${REQUESTED_VERSION}" == "0.6.0" ]]; then
+            grep -Eq '^FROM php:8\.5\.13-fpm-alpine3\.24@sha256:[0-9a-f]{64}([[:space:]]|$)' Dockerfile
           fi
           successful_runs="$(gh run list \
             --repo "${GITHUB_REPOSITORY}" \
